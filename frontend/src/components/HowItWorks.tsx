@@ -1,102 +1,63 @@
-import { Library, CheckCircle, Brain } from "lucide-react";
+import { PlusCircle, MessageSquareText, Zap } from "lucide-react";
+
+const steps = [
+  {
+    number: "01",
+    title: "Capture Everything",
+    description:
+      "Instantly save YouTube videos, Tweets, articles, or your own raw ideas through a simple link or note.",
+    icon: <PlusCircle className="h-8 w-8 text-emerald-600" />,
+  },
+  {
+    number: "02",
+    title: "Ask Your Brain",
+    description:
+      "Query your AI assistant using natural language. Find that vague memory or brainstorm new concepts instantly.",
+    icon: <MessageSquareText className="h-8 w-8 text-emerald-600" />,
+  },
+  {
+    number: "03",
+    title: "Connect the Dots",
+    description:
+      "Let AI uncover hidden connections between your stored content, turning isolated notes into a cohesive knowledge web.",
+    icon: <Zap className="h-8 w-8 text-emerald-600" />,
+  },
+];
 
 const HowItWorks = () => {
   return (
-    <section className="font-mono bg-white px-4 py-24 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl text-center">
-        <h2 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-          How It Works
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-          Turn your digital world into a personal, intelligent knowledge base in
-          two simple steps.
-        </p>
-      </div>
-
-      <div className="mx-auto mt-20 max-w-7xl">
-        {/* --- Step 1: Capture Everything --- */}
-        <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
-          <div className="md:order-2">
-            <h3 className="text-3xl font-semibold leading-tight text-gray-900">
-              1. Effortlessly Capture Your World
-            </h3>
-            <p className="mt-4 text-lg text-gray-700">
-              Save everything that sparks your interest—from insightful{" "}
-              <span className="font-semibold text-gray-800">
-                YouTube videos
-              </span>{" "}
-              and viral{" "}
-              <span className="font-semibold text-gray-800">Tweets</span> to
-              in-depth{" "}
-              <span className="font-semibold text-gray-800">Articles</span> and
-              your own raw{" "}
-              <span className="font-semibold text-gray-800">Ideas</span>.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
-                Video Links
-              </span>
-              <span className="rounded-full bg-sky-50 px-4 py-2 text-sm font-medium text-sky-700">
-                Tweets
-              </span>
-              <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700">
-                Blogs & Articles
-              </span>
-              <span className="rounded-full bg-purple-50 px-4 py-2 text-sm font-medium text-purple-700">
-                Personal Notes
-              </span>
-            </div>
-          </div>
-          {/* Replaced the dummy form with a clean icon display */}
-          <div className="flex h-full min-h-[300px] items-center justify-center rounded-2xl bg-slate-50 p-8 border border-slate-200">
-            <Library className="h-32 w-32 text-indigo-300" strokeWidth={1.5} />
-            <h2 className="font-bold">Collections</h2>
-          </div>
+    <section className="bg-gray-50 py-24 px-4 sm:px-6 lg:px-8 font-mono">
+      <div className="mx-auto max-w-7xl">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            How it works?
+          </h2>
         </div>
 
-        {/* --- Separator --- */}
-        <div className="my-24 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {steps.map((step, index) => (
+            <div
+              key={index}
+              className="relative group p-8 rounded-2xl border border-gray-200 bg-white hover:shadow-xl transition-all duration-300 shadow-sm"
+            >
+              <div className="absolute -top-4 -right-4 w-12 h-12 font-mono flex items-center justify-center bg-emerald-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.4)] z-10 transition-transform group-hover:scale-110">
+                {step.number}
+              </div>
 
-        {/* --- Step 2: Query & Brainstorm with AI --- */}
-        <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
-          <div>
-            <h3 className="text-3xl font-semibold leading-tight text-gray-900">
-              2. Query, Brainstorm & Recall with AI
-            </h3>
-            <p className="mt-4 text-lg text-gray-700">
-              Never lose an idea again. Effortlessly recall past content,
-              brainstorm new concepts, and let our AI help you find the
-              connections you might have missed.
-            </p>
-            <ul className="mt-6 space-y-4 text-gray-700">
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-6 w-6 shrink-0 text-emerald-600" />
-                <span>
-                  <strong>Recall:</strong> Describe a video you saw months ago,
-                  and your Second Brain finds it.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-6 w-6 shrink-0 text-emerald-600" />
-                <span>
-                  <strong>Brainstorm:</strong> Generate new ideas based on your
-                  accumulated insights.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <CheckCircle className="h-6 w-6 shrink-0 text-emerald-600" />
-                <span>
-                  <strong>Connect:</strong> Uncover relationships between
-                  seemingly unrelated notes.
-                </span>
-              </li>
-            </ul>
-          </div>
-          {/* Replaced the dummy form with a clean icon display */}
-          <div className="flex h-full min-h-[300px] items-center justify-center gap-3 rounded-2xl bg-slate-50 p-8 border border-slate-200">
-            <Brain className="h-32 w-32 text-emerald-300" strokeWidth={1.5} />
-            <h2 className="font-bold">Gotta Brain</h2>
-          </div>
+              <div className="mb-6 inline-flex items-center justify-center p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                {step.icon}
+              </div>
+
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                {step.title}
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                {step.description}
+              </p>
+
+              <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-emerald-500/20 transition-colors pointer-events-none" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

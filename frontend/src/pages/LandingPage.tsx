@@ -15,9 +15,9 @@ const LandingPage = () => {
 
       <main>
         <Hero />
-        <Features />
-        <DashboardSS />
         <HowItWorks />
+        <DashboardSS />
+        <Features />
         <CTA />
       </main>
 
