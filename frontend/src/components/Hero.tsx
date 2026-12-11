@@ -33,6 +33,7 @@ const Hero = () => {
           </Link>
           <button
             onClick={() => setIsVideoOpen(true)}
+            disabled
             className="flex items-center gap-2 text-lg px-6 py-3 border border-gray-200 bg-white shadow-md transition-all rounded-md cursor-pointer text-black"
           >
             <Play className="w-4 h-4 fill-current" />
