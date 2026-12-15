@@ -21,6 +21,7 @@ export interface IMemory {
 // For User
 export type RegisterData = Omit<User, "_id"> & { password: string };
 export type LoginData = Omit<User, "_id" | "name"> & { password: string };
+export type AuthResponse = User & { token: string };
 
 // For Memory
 export type CreateMemoryData = Omit<

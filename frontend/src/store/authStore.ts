@@ -7,6 +7,7 @@ import { registerUser, loginUser, logoutUser } from "../api/authApi";
 
 interface AuthState {
   user: User | null;
+  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
@@ -23,6 +24,7 @@ export const useAuthStore = create<AuthState>()(
       (set) => ({
         // Initial state
         user: null,
+        token: null,
         isAuthenticated: false,
         isLoading: false,
         error: null,
@@ -33,8 +35,8 @@ export const useAuthStore = create<AuthState>()(
         register: async (userData) => {
           set({ isLoading: true, error: null });
           try {
-            const user = await registerUser(userData);
-            set({ user, isAuthenticated: true, isLoading: false });
+            const { token, ...user } = await registerUser(userData);
+            set({ user, token, isAuthenticated: true, isLoading: false });
           } catch (error: any) {
             const errorMessage =
               error.response?.data?.message || "Registration failed";
@@ -50,8 +52,8 @@ export const useAuthStore = create<AuthState>()(
         login: async (userData) => {
           set({ isLoading: true, error: null });
           try {
-            const user = await loginUser(userData);
-            set({ user, isAuthenticated: true, isLoading: false });
+            const { token, ...user } = await loginUser(userData);
+            set({ user, token, isAuthenticated: true, isLoading: false });
           } catch (error: any) {
             const errorMessage =
               error.response?.data?.message || "Login failed";
@@ -68,7 +70,12 @@ export const useAuthStore = create<AuthState>()(
           set({ isLoading: true, error: null });
           try {
             await logoutUser();
-            set({ user: null, isAuthenticated: false, isLoading: false });
+            set({
+              user: null,
+              token: null,
+              isAuthenticated: false,
+              isLoading: false,
+            });
           } catch (error: any) {
             const errorMessage =
               error.response?.data?.message || "Logout failed";
@@ -82,9 +89,10 @@ export const useAuthStore = create<AuthState>()(
 
         partialize: (state) => ({
           user: state.user,
+          token: state.user,
           isAuthenticated: state.isAuthenticated,
         }),
-      }
-    )
-  )
+      },
+    ),
+  ),
 );

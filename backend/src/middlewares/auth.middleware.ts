@@ -17,15 +17,19 @@ interface DecodedToken {
 }
 
 const protect = async (req: Request, res: Response, next: NextFunction) => {
-  let token;
+  const authHeader = req.headers.authorization;
 
-  token = req.cookies.jwt;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Not authorized, no token" });
+  }
+
+  const token = authHeader.split(" ")[1];
 
   if (token) {
     try {
       const decoded = jwt.verify(
         token,
-        process.env.JWT_SECRET as string
+        process.env.JWT_SECRET as string,
       ) as DecodedToken;
 
       req.user = await User.findById(decoded.userId).select("-password");

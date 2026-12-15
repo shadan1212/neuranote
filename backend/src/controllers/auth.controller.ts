@@ -26,11 +26,12 @@ export const registerUser = async (req: Request, res: Response) => {
     });
 
     if (user) {
-      generateToken(res, user._id);
+      const token = generateToken(user._id);
       res.status(201).json({
         _id: user._id,
         name: user.name,
         email: user.email,
+        token,
       });
     } else {
       res.status(400).json({ message: "Invalid user data" });
@@ -56,20 +57,21 @@ export const loginUser = async (req: Request, res: Response) => {
 
     const isPasswordValid = bcrypt.compareSync(
       password,
-      user.password as string
+      user.password as string,
     );
 
     if (!isPasswordValid) {
       res.status(400).json({ message: "Invalid password" });
     }
 
-    generateToken(res, user._id);
+    const token = generateToken(user._id);
 
     res.json({
       message: "user logged in successfully",
       _id: user._id,
       name: user.name,
       email: user.email,
+      token,
     });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
